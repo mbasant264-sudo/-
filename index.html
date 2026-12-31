@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إلى جيجا ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --pink: #d99aaa;
+    --dark: #874b60;
+    --cream: #fffaf5;
+    --gold: #c5a16b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--cream);
+    color: #684956;
+    font-family: 'Cairo', sans-serif;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+#intro {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: linear-gradient(145deg,#fff8f4,#f5dce2,#fffaf5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    transition: opacity 1s, visibility 1s;
+}
+
+#intro.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.intro-content {
+    max-width: 550px;
+    animation: appear 1.5s ease;
+}
+
+.intro-flower {
+    font-size: 48px;
+    margin-bottom: 25px;
+    animation: float 3s infinite ease-in-out;
+}
+
+.intro-content small {
+    letter-spacing: 2px;
+    color: var(--gold);
+    font-size: 13px;
+}
+
+.intro-content h1 {
+    font-family: 'Amiri', serif;
+    font-size: clamp(38px,8vw,65px);
+    color: var(--dark);
+    margin: 20px 0;
+}
+
+.intro-content p {
+    line-height: 2.2;
+    color: #936c79;
+    font-size: 16px;
+}
+
+.main-btn {
+    border: none;
+    background: linear-gradient(135deg,#b96e85,#d99aaa);
+    color: white;
+    padding: 14px 35px;
+    border-radius: 40px;
+    margin-top: 30px;
+    font-size: 16px;
+    box-shadow: 0 8px 25px #d99aaa55;
+    transition: .3s;
+}
+
+.main-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px #d99aaa77;
+}
+
+section {
+    padding: 90px 20px;
+    text-align: center;
+    position: relative;
+}
+
+.hero {
+    min-height: 95vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+    radial-gradient(circle at 10% 20%,#f8e2e6 0,transparent 30%),
+    radial-gradient(circle at 90% 80%,#f5e7d8 0,transparent 30%),
+    #fffaf5;
+}
+
+.hero-content {
+    max-width: 750px;
+    animation: appear 1.5s ease;
+}
+
+.eyebrow {
+    color: var(--gold);
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-family: 'Amiri',serif;
+    font-size: clamp(55px,12vw,100px);
+    color: var(--dark);
+    margin: 20px 0;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 2.2;
+    color: #98727e;
+}
+
+.heart {
+    color: #cf8196;
+    font-size: 28px;
+    margin: 20px;
+    animation: heartbeat 1.5s infinite;
+}
+
+.section-title {
+    font-family: 'Amiri',serif;
+    color: var(--dark);
+    font-size: clamp(34px,7vw,53px);
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #ad8993;
+    font-size: 14px;
+    margin-bottom: 40px;
+}
+
+.story {
+    background: #fff;
+}
+
+.story-box {
+    max-width: 750px;
+    margin: auto;
+    padding: 45px 25px;
+    border: 1px solid #efd9df;
+    border-radius: 25px;
+    background: linear-gradient(145deg,#fffaf8,#fff);
+    box-shadow: 0 15px 45px #a86d7c12;
+}
+
+.story-box .number {
+    font-family: 'Amiri',serif;
+    font-size: 85px;
+    color: #c77f93;
+    line-height: 1.3;
+}
+
+.story-box h3 {
+    font-family: 'Amiri',serif;
+    font-size: 27px;
+    margin-bottom: 15px;
+    color: var(--dark);
+}
+
+.story-box p {
+    line-height: 2.3;
+    font-size: 16px;
+    color: #8d6b77;
+}
+
+.timeline {
+    background: #fdf2f2;
+}
+
+.timeline-card {
+    max-width: 650px;
+    margin: auto;
+    padding: 35px 25px;
+    border-radius: 22px;
+    background: white;
+    box-shadow: 0 10px 35px #a86d7c12;
+    line-height: 2.4;
+}
+
+.timeline-card span {
+    display: block;
+    color: var(--pink);
+    font-family: 'Amiri',serif;
+    font-size: 35px;
+}
+
+.letter {
+    background: #fffaf5;
+}
+
+.letter-paper {
+    max-width: 800px;
+    margin: auto;
+    padding: clamp(25px,6vw,65px);
+    background: #fff;
+    border: 1px solid #ead9d5;
+    border-radius: 5px;
+    box-shadow: 0 15px 50px #986b6715;
+    position: relative;
+    text-align: right;
+}
+
+.letter-paper::before {
+    content: "♡";
+    position: absolute;
+    top: 15px;
+    left: 22px;
+    font-size: 40px;
+    color: #efd1d9;
+}
+
+.letter-paper h3 {
+    font-family: 'Amiri',serif;
+    font-size: 32px;
+    color: var(--dark);
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.letter-paper p {
+    font-size: 16px;
+    line-height: 2.6;
+    color: #795b66;
+    margin-bottom: 20px;
+}
+
+.signature {
+    text-align: center;
+    font-family: 'Amiri',serif;
+    font-size: 29px;
+    color: #b76e85;
+    margin-top: 35px;
+}
+
+.dreams {
+    background: linear-gradient(150deg,#f9e7eb,#fff8f3);
+}
+
+.dream-card {
+    max-width: 700px;
+    margin: auto;
+    padding: 40px 25px;
+    background: #ffffffc9;
+    border: 1px solid #f0d6de;
+    border-radius: 25px;
+    line-height: 2.5;
+}
+
+.dream-card .dream-icon {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.dream-card p {
+    font-size: 16px;
+}
+
+.final {
+    background: #fff;
+    min-height: 65vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.final h2 {
+    font-family: 'Amiri',serif;
+    font-size: clamp(35px,8vw,60px);
+    color: var(--dark);
+    margin-bottom: 25px;
+}
+
+.final p {
+    max-width: 650px;
+    line-height: 2.5;
+    font-size: 17px;
+    color: #99727e;
+}
+
+.final strong {
+    color: #bd748a;
+}
+
+footer {
+    background: #874b60;
+    color: #fff4f5;
+    padding: 35px 15px;
+    text-align: center;
+    line-height: 2.3;
+    font-size: 13px;
+}
+
+footer span {
+    color: #f5c5d1;
+}
+
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    color: #d99aaa;
+    pointer-events: none;
+    z-index: 50;
+    animation: rise linear forwards;
+    opacity: .65;
+}
+
+.decor {
+    color: #d4a9a8;
+    font-size: 22px;
+    margin: 15px;
+}
+
+@keyframes appear {
+    from {opacity:0; transform:translateY(25px)}
+    to {opacity:1; transform:translateY(0)}
+}
+
+@keyframes float {
+    0%,100% {transform:translateY(0)}
+    50% {transform:translateY(-12px)}
+}
+
+@keyframes heartbeat {
+    0%,100% {transform:scale(1)}
+    50% {transform:scale(1.2)}
+}
+
+@keyframes rise {
+    to {
+        transform:translateY(-110vh) rotate(30deg);
+        opacity:0;
+    }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 1s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width:600px) {
+    section {padding:70px 17px}
+    .letter-paper p {font-size:15px;line-height:2.5}
+    .hero p {font-size:16px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- شاشة البداية -->
+
+<div id="intro">
+    <div class="intro-content">
+        <div class="intro-flower">🌷</div>
+        <small>حكاية بدأت من أول يوم</small>
+        <h1>إلى جيجا ♡</h1>
+        <p>
+            فيه ناس بنقابلها في حياتنا،<br>
+            وفيه ناس بنبدأ معاهم الحياة نفسها..<br>
+            وإنتِ من النوع التاني.
+        </p>
+        <button class="main-btn" onclick="openStory()">
+            افتحي حكايتنا ♡
+        </button>
+    </div>
+</div>
+
+<!-- البداية -->
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="eyebrow">منذ عام ٢٠٠٨ وحتى الأبد</div>
+        <h1>جيجا ♡</h1>
+        <p>
+            لصاحبتي من أول يوم في عمري،<br>
+            وللإنسانة اللي نفسي تفضل معايا في كل اللي جاي.
+        </p>
+        <div class="heart">♥</div>
+        <div class="decor">✧ ✿ ✧</div>
+        <p style="font-size:14px">حكايتنا لسه مكملة...</p>
+    </div>
+</section>
+
+<!-- الحكاية -->
+
+<section class="story reveal">
+    <h2 class="section-title">حكاية عمر مش مجرد صداقة</h2>
+    <p class="subtitle">فيه حكايات بتبدأ بالصدفة وبتكمل بالعُمر كله</p>
+
+    <div class="story-box">
+        <div class="number">٢٠٠٨</div>
+        <h3>من هنا بدأت حكايتنا</h3>
+        <p>
+            اتولدنا في نفس السنة، وبدأت حكايتنا من أول أيام عمرنا.
+            ١٨ سنة عدوا، كبرنا فيهم سوا، واتغيرت فيهم حاجات كتير،
+            بس أجمل حاجة إننا لسه مع بعض.
+        </p>
+        <div class="heart">♥</div>
+        <h3>١٨ سنة من العِشرة</h3>
+    </div>
+</section>
+
+<!-- الذكريات -->
+
+<section class="timeline reveal">
+    <h2 class="section-title">مشوارنا سوا</h2>
+    <p class="subtitle">من طفولتنا لحد أحلامنا اللي لسه جاية</p>
+
+    <div class="timeline-card">
+        <span>٢٠٠٨</span>
+        أول سنة في حكايتنا.. وإحنا لسه بنبدأ الدنيا.
+        <br><br>
+        <span>سنين كبرنا فيها</span>
+        ضحك، وهزار، ومواقف، وأيام كتير عدت وإحنا بنكبر مع بعض.
+        <br><br>
+        <span>٢٠٢٦</span>
+        وصلنا لسن ١٨، ولسه صداقتنا مكملة.
+        <br><br>
+        <span>٢٠٢٧</span>
+        سنة جديدة بنبدأها سوا، ولسه قدامنا عمر كامل من الحكايات.
+    </div>
+</section>
+
+<!-- الرسالة -->
+
+<section class="letter reveal">
+    <h2 class="section-title">كلام من قلبي ليكي</h2>
+    <p class="subtitle">رسالة صغيرة قدام حب كبير أوي</p>
+
+    <div class="letter-paper">
+
+        <h3>إلى جيجا، صاحبتي وحبيبتي ❤️</h3>
+
+        <p>
+            عارفة إيه أكتر حاجة بحمد ربنا عليها؟
+            إننا اتولدنا في نفس السنة، وإن حكايتنا بدأت من ٢٠٠٨،
+            من قبل ما نعرف يعني إيه صداقة أصلاً، ومن قبل ما نفهم
+            الدنيا أو نعرف إحنا هنكبر ونبقى مين.
+            تخيلي إننا حرفيًا كبرنا مع بعض، وإن فيه إنسانة في حياتي
+            موجودة من أول فصول عمري، ودي إنتِ.
+        </p>
+
+        <p>
+            ١٨ سنة! مش قادرة أستوعب الرقم ده أصلاً.
+            ١٨ سنة عدوا وإحنا مع بعض، وكل سنة فيهم ليها مكان في قلبي.
+            يمكن مش فاكرين كل التفاصيل، ويمكن فيه مواقف كتير نسيناها،
+            بس أنا متأكدة إن وجودك في حياتي من الحاجات اللي عمري
+            ما هنسى قيمتها.
+        </p>
+
+        <p>
+            أنا مش عارفة أوصفلك إنتِ غالية عندي قد إيه،
+            ولا أقولك إزاي وجودك بيفرق معايا.
+            إنتِ مش مجرد صاحبة بكلمها أو بقضي معاها وقت حلو،
+            إنتِ حد من عمري، حد اتعودت إن الدنيا فيها،
+            وحد نفسي يفضل فيها مهما حصل.
+        </p>
+
+        <p>
+            بحبك في كل حالاتك، في ضحكك وهزارك، في جنانك،
+            في كلامك الكتير، وحتى في أوقاتك اللي مش بتبقي فيها
+            أحسن حاجة. بحب إن فيه بينا عشرة أكبر من أي كلام،
+            وإننا مش محتاجين نتعرف على بعض من جديد كل مرة.
+        </p>
+
+        <p>
+            وعايزة أقولك حاجة مهمة..
+            إنتِ من أحلى الناس اللي دخلت بيهم السنة دي،
+            ومن أجمل الحاجات اللي حصلتلي.
+            ومهما قابلت ناس في حياتي، ومهما عرفت أصحاب جداد،
+            ومهما الدنيا اتغيرت، مكانك عندي هيفضل مكانك.
+        </p>
+
+        <p>
+            نفسي نفضل مع بعض لآخر العمر.
+            نفسي أشوفك بتحققي كل أحلامك، وأكون أول واحدة تفرحلك،
+            وأفضل جنبك في كل خطوة. نفسي نحضر أفراح بعض،
+            ونعيش تفاصيل حياتنا، ونفضل نحكي لبعض كل حاجة
+            زي ما اتعودنا.
+        </p>
+
+        <p>
+            ونفسي أوي نتجوز ونبقى قريبين من بعض،
+            وعيالنا يطلعوا إخوات وأقرب أصحاب،
+            ويكبروا مع بعض زي ما إحنا كبرنا.
+            يتخانقوا ويتصالحوا ويلعبوا سوا،
+            وإحنا نقعد نبصلهم ونضحك ونحكيلهم إن أمهاتهم
+            كانوا أصحاب من قبل ما هما ييجوا الدنيا أصلاً!
+        </p>
+
+        <p>
+            نفسي نكبر ونشيب وإحنا لسه بنهزر نفس الهزار،
+            ونفتكر مواقف طفولتنا ونضحك عليها،
+            ونبقى ستات كبار ولسه بنحكي لبعض أسرارنا
+            ونتكلم بالساعات.
+            نفسي لما نبص لورا نلاقي إننا فعلًا قدرنا نحافظ
+            على أحلى حاجة بدأت معانا من أول يوم.
+        </p>
+
+        <p>
+            ولو في يوم الدنيا شغلتنا، أو الظروف خلتنا مشغولين،
+            أو كل واحدة بقى عندها مسؤوليات وحياة مختلفة،
+            أتمنى عمرنا ما ننسى إن فيه بينا حكاية
+            تستاهل نحافظ عليها.
+        </p>
+
+        <p>
+            أنا ممتنة لكل سنة عشتها وإنتِ فيها،
+            ولكل ضحكة، ولكل ذكرى، ولكل لحظة كنتِ فيها
+            جزء من يومي.
+            يمكن مش بعرف أقولك الكلام ده كل يوم،
+            ويمكن ساعات بهزر معاكي أكتر ما بعبرلك عن حبي،
+            بس صدقيني إنتِ عندي غالية بطريقة أكبر من الكلام.
+        </p>
+
+        <p>
+            كل سنة وإنتِ طيبة يا أجمل صاحبة وأحن قلب،
+            وكل سنة وإحنا أقرب لبعض،
+            وكل سنة وإنتِ محققة حاجة جديدة من أحلامك،
+            وكل سنة وأنا بشوفك مبسوطة وناجحة وفرحانة.
+        </p>
+
+        <p>
+            يا رب ٢٠٢٧ تكون سنة حلوة عليكي،
+            وتحققي فيها كل اللي نفسك فيه،
+            ويا رب كل السنين اللي جاية نكون فيها مع بعض،
+            ونفضل نحتفل بعيد ميلادنا وبكل مناسباتنا سوا.
+        </p>
+
+        <p>
+            وأخيرًا، عايزاكي تعرفي إنك مش مجرد جزء من ذكرياتي القديمة،
+            إنتِ كمان جزء من كل أحلامي للمستقبل.
+        </p>
+
+        <p>
+            من ٢٠٠٨ وإحنا سوا، وداخلين ٢٠٢٧ وإحنا لسه بنكتب حكايتنا.
+            ١٨ سنة فاتوا، ولسه نفسي في عمر كامل معاكي.
+        </p>
+
+        <p>
+            بحبك أوي يا صاحبتي من أول يوم في عمري،
+            ويا رب تفضلي صاحبتي لآخر يوم فيه.
+        </p>
+
+        <div class="signature">
+            صاحبتك اللي بتحبك أوي ♡
+        </div>
+
+    </div>
+</section>
+
+<!-- أحلام المستقبل -->
+
+<section class="dreams reveal">
+    <h2 class="section-title">لسه أجمل أيامنا جاية</h2>
+    <p class="subtitle">فيه أحلام كتير نفسي نعيشها سوا</p>
+
+    <div class="dream-card">
+        <div class="dream-icon">💍</div>
+        <p>
+            نفسي نحضر أفراح بعض، ونفضل جنب بعض في كل خطوة.
+            ونبقى قريبين من بعض لدرجة إن عيالنا يكبروا
+            كأنهم إخوات، ويبقوا أقرب أصحاب زي أمهاتهم.
+            ونفضل نحكيلهم حكايتنا من أول ٢٠٠٨،
+            ونضحك على كل المواقف اللي عشناها.
+        </p>
+
+        <div class="heart">♥</div>
+
+        <div class="dream-icon">🌷</div>
+        <p>
+            نفسي نكبر سوا، ونفضل نختار بعض كل يوم،
+            مهما الدنيا اتغيرت ومهما السنين عدت.
+            عايزة كل مرحلة جديدة في حياتنا يكون لينا فيها
+            ذكرى جديدة نحكيها.
+        </p>
+    </div>
+</section>
+
+<!-- النهاية -->
+
+<section class="final reveal">
+    <div class="decor">✧ ♡ ✧</div>
+
+    <h2>إلى الأبد يا جيجا</h2>
+
+    <p>
+        من ٢٠٠٨ وإحنا سوا، وداخلين ٢٠٢٧ وإحنا لسه ماسكين في إيد بعض.
+        <br>
+        ١٨ سنة من الضحك والذكريات والعِشرة،
+        ولسه عندي أحلام كتير نفسي أعيشها معاكي.
+        <br>
+        يا رب نفضل سوا لحد ما نشيب،
+        ونفضل نحكي حكايتنا للي بعدنا.
+        <br><br>
+        <strong>
+            إحنا مش أصحاب من ١٨ سنة وبس..
+            إحنا عمر بدأ سوا، ونفسي يكمل سوا. ❤️
+        </strong>
+    </p>
+
+    <div class="heart">♥</div>
+
+    <div class="decor">٢٠٠٨ — إلى الأبد</div>
+</section>
+
+<footer>
+    صُنعت بكل الحب إلى جيجا
+    <br>
+    <span>كل تفصيلة هنا معمولة مخصوص عشانك ♡</span>
+    <br>
+    من صاحبتك، لآخر العمر.
+</footer>
+
+<script>
+
+function openStory() {
+    document.getElementById('intro').classList.add('hide');
+
+    setTimeout(() => {
+        document.getElementById('intro').style.display = 'none';
+    }, 1100);
+}
+
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'floating-heart';
+
+    const symbols = ['♡','♥','✧','❀'];
+    heart.innerHTML = symbols[Math.floor(Math.random()*symbols.length)];
+
+    heart.style.left = Math.random()*100 + 'vw';
+    heart.style.fontSize = (12 + Math.random()*18) + 'px';
+    heart.style.animationDuration = (7 + Math.random()*7) + 's';
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 14000);
+}
+
+setInterval(createHeart, 900);
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, {threshold: 0.12});
+
+document.querySelectorAll('.reveal').forEach(section => {
+    observer.observe(section);
+});
+
+</script>
+
+</body>
+</html>
